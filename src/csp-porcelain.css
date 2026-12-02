@@ -66,3 +66,91 @@
 @media(prefers-reduced-motion:reduce){
   :root body :is(.sidebar,.sidebar .nav-item,.login-card){transition:none!important}
 }
+
+/* CSP Pack V2: full-width Shelf Life between featured metrics and existing tools. */
+.csp-dashboard-v2{min-width:0}
+.csp-dashboard-masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.csp-dashboard-masthead .page-header{flex:1 1 240px}
+.csp-shelf-island{max-width:100%;padding:8px 16px;border-radius:24px;background:#0b0d12;color:#f8fafc;border:1px solid #64748b80}
+.csp-shelf-island summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700}
+.csp-shelf-island summary svg{width:18px;color:#ffc45c;flex:none}
+.csp-shelf-island p{margin:8px 0 0;color:#d1d5db}
+:root body .csp-dashboard-v2 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+:root body .csp-dashboard-v2 .csp-kpi-featured .stat-card{min-width:0;min-height:120px}
+:root.dark-theme body .main-wrap .csp-kpi-featured .stat-card{
+  background:radial-gradient(ellipse at 90% 0%,var(--kpi-sheen,#98703f66),transparent 80%),linear-gradient(145deg,#2b281f,#121824)!important;
+}
+.csp-kpi-featured .stat-card:nth-child(2){--kpi-sheen:#df790066}
+.csp-kpi-featured .stat-card:nth-child(3){--kpi-sheen:#c99a4d80}
+.csp-kpi-featured .stat-card:nth-child(4){--kpi-sheen:#aeb9cb66}
+:root body .csp-dashboard-v2 .shelf-alert{
+  background:radial-gradient(ellipse at top right,var(--csp-hover),transparent 65%),var(--csp-solid)!important;
+  color:var(--csp-ink);border:1px solid var(--csp-edge);border-radius:16px
+}
+.csp-shelf-overview{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);align-items:center;gap:16px;padding:16px}
+.csp-shelf-donut{display:grid;place-items:center;width:128px;aspect-ratio:1;margin-inline:auto;border-radius:50%;background:conic-gradient(#f05252 0 var(--expired-share),#f5b800 var(--expired-share) 100%)}
+.csp-shelf-donut[data-empty="true"]{background:var(--csp-edge)}
+.csp-shelf-donut>div{display:grid;place-content:center;text-align:center;width:100px;aspect-ratio:1;border-radius:50%;background:var(--csp-solid);color:var(--csp-ink)}
+.csp-shelf-donut b{font-size:24px;font-variant-numeric:tabular-nums}
+.csp-shelf-overview .shelf-counters{display:grid;gap:8px;margin:0}
+.csp-shelf-overview .shelf-counters span{justify-content:flex-start}
+:root.dark-theme body .app-shell .sidebar{border-color:#f5b80055!important;box-shadow:inset 0 0 20px #e8b54217,0 0 24px #f5b80020!important}
+:root.dark-theme body .sidebar .nav-item.active{background:linear-gradient(100deg,#e5a50035,#a65f383f)!important}
+:root.dark-theme body .login-after-intro .login-card{background:linear-gradient(135deg,#131a25e8,#362c20dd)!important;border-color:#ffc96955!important}
+@media(max-width:1150px){:root body .csp-dashboard-v2 .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){:root body .csp-dashboard-v2 .stats-grid,.csp-shelf-overview{grid-template-columns:minmax(0,1fr)}}
+
+/* Operational screens use one surface and control system. Semantic badges
+   and 2.5D hotspot colors are deliberately left to their own components. */
+:root{
+  --csp-field:#f2f3f6;--csp-surface-raised:#fafafa;
+  --csp-danger:#a52936;--csp-danger-bg:#fdebee;
+}
+:root.dark-theme{
+  --csp-field:#0b111d;--csp-surface-raised:#172131;
+  --csp-danger:#ffb3bc;--csp-danger-bg:#4a202a;
+}
+:root body .app-shell :is(.card,.form-card,.audit-card,.backup-card,.chart-card,.metric-card,.summary-card,.modal-card,.count-modal-card,.barcode-scanner-card,.movement-day-panel,.mobile-product-card,.history-session-card,.pack-conversion-panel){
+  background:var(--csp-glass)!important;
+  color:var(--csp-ink)!important;
+  border:1px solid var(--csp-edge)!important;
+  box-shadow:var(--csp-shadow);
+  border-radius:16px;
+}
+:root body .app-shell :is(.card-title,.section-title,.modal-card h2,.modal-card h3,.empty strong){color:var(--csp-ink)!important}
+:root body .app-shell :is(.page-header p,.card-title small,.empty p,.empty span){color:var(--csp-muted)!important}
+:root body .app-shell :is(.filters,.report-unified-filters,.report-tabs,.input-icon,.table-wrap){
+  background:var(--csp-surface-raised);
+  border-color:var(--csp-edge);
+}
+:root body .app-shell .table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--csp-edge);border-radius:12px}
+:root body .app-shell .table-wrap table{background:var(--csp-solid);color:var(--csp-ink)}
+:root body .app-shell .table-wrap thead th{background:var(--csp-surface-raised);color:var(--csp-muted)}
+:root body .app-shell .table-wrap .num{font-variant-numeric:tabular-nums;text-align:right}
+:root body .app-shell :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){
+  background:var(--csp-field)!important;color:var(--csp-ink)!important;
+  border-color:var(--csp-edge)!important;
+}
+:root body .app-shell :is(input,textarea)::placeholder{color:var(--csp-muted);opacity:1}
+:root body .app-shell :is(.btn,.icon-btn){border-radius:10px}
+:root body .app-shell .btn.primary{background:var(--csp-action)!important;color:var(--csp-action-ink)!important;border-color:transparent!important}
+:root body .app-shell :is(.btn.secondary,.btn.ghost,.icon-btn){
+  background:var(--csp-surface-raised)!important;color:var(--csp-ink)!important;border-color:var(--csp-edge)!important;
+}
+:root body .app-shell :is(.btn.danger,.danger-btn){background:var(--csp-danger-bg)!important;color:var(--csp-danger)!important}
+:root body .app-shell :is(.btn,.icon-btn):hover:not(:disabled){filter:brightness(1.08)}
+:root body .app-shell :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--csp-accent);outline-offset:2px}
+:root body .app-shell :is(button,input,select,textarea):disabled{cursor:not-allowed}
+:root body .app-shell :is(.icold-shell,.storage25-shell){
+  --gold:#f5b800;
+  border-color:#ba8b373d!important;
+  box-shadow:0 12px 32px #070b1433;
+}
+:root body .app-shell .storage25-shell :is(.storage25-stage-card,.storage25-navigator){
+  border-color:#c79a4b59!important;
+}
+:root body .app-shell .icold-shell{accent-color:#f5b800}
+@media(max-width:640px){
+  :root body .app-shell :is(.filters,.report-unified-filters,.report-tabs,.modal-actions){max-width:100%;flex-wrap:wrap}
+  :root body .app-shell :is(.card,.form-card,.modal-card){min-width:0}
+}

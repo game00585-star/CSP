@@ -208,24 +208,27 @@ export default function DashboardPage() {
     [chartData],
   );
 
+  const featuredCards = [1, 6, 3, 4].map((index) => cards[index]);
+  const extraCards = cards.filter((_, index) => ![0, 1, 3, 4, 6].includes(index));
+  const alertTotal = expired + warning;
+  const renderCard = ([Icon, label, value, unit, color, to]) => (
+    <StatCard key={label} icon={Icon} label={label} value={value} unit={unit}
+      color={color} onClick={() => nav(to)} />
+  );
   return (
-    <>
+    <div className="csp-dashboard-v2">
+      <div className="csp-dashboard-masthead">
       <PageHeader
         title="ภาพรวมคลังสินค้า"
         subtitle="ข้อมูลการดำเนินงานล่าสุดของ CSP Foods Supply"
       />
-      <div className="stats-grid">
-        {cards.map(([Icon, label, value, unit, color, to]) => (
-          <StatCard
-            key={label}
-            icon={Icon}
-            label={label}
-            value={value}
-            unit={unit}
-            color={color}
-            onClick={() => nav(to)}
-          />
-        ))}
+      <details className="csp-shelf-island">
+        <summary><CalendarClock aria-hidden="true" />{alertTotal ? `Shelf Life · ${alertTotal} LOT ต้องตรวจสอบ` : "Shelf Life · ไม่มีรายการแจ้งเตือน"}</summary>
+        <p>หมดอายุ {expired} LOT · ต้องรีบจัดการ {warning} LOT</p>
+      </details>
+      </div>
+      <div className="stats-grid csp-kpi-featured">
+        {featuredCards.map(renderCard)}
       </div>
       <section
         className={`shelf-alert ${expired ? "critical" : warning ? "warning" : "safe"}`}
@@ -238,6 +241,11 @@ export default function DashboardPage() {
             <span className="eyebrow">SHELF LIFE CONTROL</span>
             <h2>แจ้งเตือน Shelf Life ล่วงหน้า 3 วัน</h2>
             <p>ตรวจจากวันที่ใน Lot และแสดงเฉพาะสินค้าที่ยังมียอดคงเหลือ</p>
+          </div>
+        </div>
+        <div className="csp-shelf-overview">
+          <div className="csp-shelf-donut" style={{"--expired-share": `${alertTotal ? expired / alertTotal * 100 : 0}%`}} data-empty={!alertTotal}>
+            <div><b>{alertTotal}</b><small>LOT ที่แจ้งเตือน</small></div>
           </div>
           <div className="shelf-counters">
             <span className="expired">
@@ -323,6 +331,7 @@ export default function DashboardPage() {
           )}
         </div>
       </section>
+      <div className="stats-grid csp-kpi-extra">{extraCards.map(renderCard)}</div>
       <div className="card chart-card">
         <div className="card-title dashboard-chart-head">
           <div>
@@ -552,6 +561,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
