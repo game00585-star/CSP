@@ -16,17 +16,26 @@ export default function Layout(){
   useEffect(()=>{document.documentElement.classList.toggle('dark-theme',dark);localStorage.setItem('csp_dark_mode',String(dark))},[dark]);
   useEffect(()=>{localStorage.setItem('csp_sidebar_collapsed',String(collapsed))},[collapsed]);
   const logout=async()=>{await clearAuthSession();nav('/login')},title=titles[loc.pathname.split('/')[1]]||'CSP Warehouse';
-  const [sound,setSound]=useState(()=>localStorage.getItem('csp_dock_sound')==='true');
-  const [tilt,setTilt]=useState(()=>localStorage.getItem('csp_dock_tilt')!=='false');
+
+
   const audio=useRef(null),voice=useRef(null),prism=useRef(null),frame=useRef(0);
-  useEffect(()=>{localStorage.setItem('csp_dock_sound',String(sound));if(!sound)voice.current?.stop()},[sound]);
-  useEffect(()=>{localStorage.setItem('csp_dock_tilt',String(tilt));if(!tilt)prism.current?.removeAttribute('style')},[tilt]);
+
   useEffect(()=>()=>{cancelAnimationFrame(frame.current);audio.current?.close().catch(()=>{})},[]);
   const playDock=async event=>{
-    if(!sound||!event.target.closest('a,button'))return;
+    const target=event.target instanceof Element?event.target:event.target.parentElement;
+    const link=target?.closest('nav a[href]');
+    if(!event.nativeEvent.isTrusted||!link||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const box=link.getBoundingClientRect(),dot=document.createElement('span');
+      dot.className='csp-v62-ripple';dot.setAttribute('aria-hidden','true');
+      dot.style.left=`${event.detail?event.clientX-box.left:box.width/2}px`;
+      dot.style.top=`${event.detail?event.clientY-box.top:box.height/2}px`;
+      const old=link.querySelector('.csp-v62-ripple');old?.remove();
+      link.append(dot);dot.addEventListener('animationend',()=>dot.remove(),{once:true});
+    }
     try{
-      const kind=event.target.closest('.csp-dock-toggle')?'collapse':event.target.closest('.nav-button')?'accordion':'menu';
-      const [start,end,duration]={collapse:[220,540,.09],accordion:[260,480,.065],menu:[320,620,.07]}[kind];
+
+      const [start,end,duration]=[320,620,.07];
       const ctx=audio.current??(audio.current=new AudioContext());
       if(ctx.state==='suspended')await ctx.resume();
       voice.current?.stop();
@@ -34,16 +43,16 @@ export default function Layout(){
       voice.current=osc;
       osc.frequency.setValueAtTime(start,now);
       osc.frequency.exponentialRampToValueAtTime(end,now+duration);
-      gain.gain.setValueAtTime(.0001,now);
-      gain.gain.exponentialRampToValueAtTime(.035,now+.008);
-      gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+      gain.gain.setValueAtTime(.16,now);
+
+      gain.gain.exponentialRampToValueAtTime(.001,now+.075);
       osc.connect(gain);gain.connect(ctx.destination);
       osc.onended=()=>{osc.disconnect();gain.disconnect();if(voice.current===osc)voice.current=null};
       osc.start(now);osc.stop(now+duration+.005);
     }catch{/* Audio must never block navigation. */}
   };
   const movePrism=event=>{
-    if(!tilt||event.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(event.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const box=event.currentTarget.getBoundingClientRect(),x=(event.clientX-box.left)/box.width,y=(event.clientY-box.top)/box.height;
     cancelAnimationFrame(frame.current);
     frame.current=requestAnimationFrame(()=>{
@@ -78,7 +87,7 @@ export default function Layout(){
     return ()=>window.removeEventListener('keydown',close);
   },[mobile]);
   const visibleMenu=locked?menu.filter(([to])=>to==='/warehouse-periods'):menu;
-  return <div className="app-shell csp-spatial-shell"><AutoTablePagination/>
+  return <div className="app-shell csp-spatial-shell csp-v62-shell"><AutoTablePagination/>
     <aside className={`sidebar ${collapsed?'collapsed':''} ${mobile?'mobile-open':''}`} onPointerMove={movePrism} onPointerLeave={resetPrism} onClickCapture={playDock}>
       <span className="csp-spatial-prism" ref={prism} aria-hidden="true"/>
       <div className="brand csp-dock-brand"><div className="brand-mark"><Warehouse/></div><div className="csp-dock-brand-copy" aria-hidden={collapsed}><b>CSP Warehouse</b><small>Inventory control center</small></div><button type="button" className="csp-dock-toggle" onClick={()=>setCollapsed(value=>!value)} aria-expanded={!collapsed} aria-controls="csp-dock-navigation" aria-label={collapsed?'เปิดเมนูด้านซ้าย':'ย่อเมนูด้านซ้าย'} title={collapsed?'เปิดเมนู':'ย่อเมนู'}>{collapsed?<ChevronRight/>:<ChevronLeft/>}</button><button className="mobile-close" aria-label="ปิดเมนู" onClick={()=>setMobile(false)}><ChevronLeft/></button></div>
@@ -87,7 +96,7 @@ export default function Layout(){
       <nav ref={dockNav} id="csp-dock-navigation">{pill&&<span className="csp-dock-pill" aria-hidden="true" style={{transform:`translateY(${pill.y}px)`,height:pill.height}}/>}{!collapsed&&<p className="nav-section-label">เมนูหลัก</p>}{!locked&&<><NavLink to="/dashboard" className={({isActive})=>`nav-item ${isActive?'active':''}`}><LayoutDashboard/><span>Dashboard</span></NavLink><div className={`nav-group ${wareOpen?'open':''}`}><button className="nav-item nav-button" title={collapsed?'ยอดยกมา':undefined} aria-expanded={wareOpen&&!collapsed} onClick={()=>{if(collapsed){setCollapsed(false);setWareOpen(true)}else setWareOpen(!wareOpen);setMovementOpen(false)}}><Warehouse/><span>ยอดยกมา</span><ChevronDown className={wareOpen?'rot':''}/></button><div className="csp-dock-accordion" data-open={wareOpen&&!collapsed}><div className="subnav">{warehouseGroups.map(group=><NavLink key={group.id} to={`/warehouse/${group.path}`} className={({isActive})=>isActive?'active':''}>{group.name}</NavLink>)}</div></div></div><div className={`nav-group ${movementOpen?'open':''}`}><button className="nav-item nav-button" title={collapsed?'รายการเคลื่อนไหว':undefined} aria-expanded={movementOpen&&!collapsed} onClick={()=>{if(collapsed){setCollapsed(false);setMovementOpen(true)}else setMovementOpen(!movementOpen);setWareOpen(false)}}><ChartNoAxesCombined/><span>รายการเคลื่อนไหว</span><ChevronDown className={movementOpen?'rot':''}/></button><div className="csp-dock-accordion" data-open={movementOpen&&!collapsed}><div className="subnav">{warehouseGroups.map(group=><NavLink key={group.id} to={`/movement-ledger/${group.path}`} className={({isActive})=>isActive?'active':''}>{group.name}</NavLink>)}</div></div></div></>}{visibleMenu.filter(([to])=>!['/dashboard','/change-requests','/audit-log','/settings'].includes(to)).map(([to,label,Icon])=><NavLink key={to} title={collapsed?label:undefined} to={to} className={({isActive})=>`nav-item ${(isActive||(to.startsWith('/warehouse-map')&&loc.pathname.startsWith('/warehouse-map/')))?'active':''}`}><Icon/><span>{label}</span></NavLink>)}{!locked&&<NavLink to="/reports" className={`nav-item ${['/reports','/stock-card','/lot-balance'].includes(loc.pathname)?'active':''}`}><ChartNoAxesCombined/><span>รายงาน</span></NavLink>}{!collapsed&&<p className="nav-section-label nav-section-secondary">ระบบ</p>}{visibleMenu.filter(([to])=>['/change-requests','/audit-log','/settings'].includes(to)).map(([to,label,Icon])=><NavLink key={to} title={collapsed?label:undefined} to={to} className={({isActive})=>`nav-item ${isActive?'active':''}`}><Icon/><span>{label}</span></NavLink>)}</nav>
       <button className="nav-item logout" onClick={logout}><LogOut/><span>ออกจากระบบ</span></button>
     </aside>
-    {mobile&&<div className="drawer-backdrop" onClick={()=>setMobile(false)}/>}<div className="main-wrap"><header><button className="icon-btn mobile-toggle" onClick={()=>setMobile(true)} aria-label="เปิดเมนู"><Menu/></button><div className="header-title"><b>{title}</b><small>CSP Warehouse Management System · {title}</small></div>{activePeriod&&<span className="header-period"><CalendarRange/> รอบ {activePeriod.month}</span>}<div className="header-right"><button type="button" className="csp-spatial-control" aria-pressed={tilt} onClick={()=>setTilt(v=>!v)}>3D Tilt</button><button type="button" className="csp-spatial-control" aria-pressed={sound} onClick={()=>setSound(v=>!v)}>เสียง Pop</button><button className="icon-btn theme-toggle" onClick={()=>setDark(value=>!value)} aria-label={dark?'เปิดโหมดสว่าง':'เปิดโหมดมืด'} aria-pressed={dark} title={dark?'โหมดสว่าง':'Dark Mode'}>{dark?<Sun/>:<Moon/>}</button><button className="icon-btn notify"><Bell/><i>3</i></button><button className="user" onClick={()=>setUserOpen(!userOpen)}><span>{currentUser.name?.slice(0,1)||'ผ'}</span><div><b>{currentUser.name}</b><small>{currentUser.roleLabel}</small></div><ChevronDown/></button>{userOpen&&<div className="user-menu"><button onClick={logout}><LogOut/> ออกจากระบบ</button></div>}</div></header><main><Outlet/></main><footer>© 2026 CSP Foods Supply Co., Ltd.</footer></div>
+    {mobile&&<div className="drawer-backdrop" onClick={()=>setMobile(false)}/>}<div className="main-wrap"><header><button className="icon-btn mobile-toggle" onClick={()=>setMobile(true)} aria-label="เปิดเมนู"><Menu/></button><div className="header-title"><b>{title}</b><small>CSP Warehouse Management System · {title}</small></div>{activePeriod&&<span className="header-period"><CalendarRange/> รอบ {activePeriod.month}</span>}<div className="header-right"><button className="icon-btn theme-toggle" onClick={()=>setDark(value=>!value)} aria-label={dark?'เปิดโหมดสว่าง':'เปิดโหมดมืด'} aria-pressed={dark} title={dark?'โหมดสว่าง':'Dark Mode'}>{dark?<Sun/>:<Moon/>}</button><button className="icon-btn notify"><Bell/><i>3</i></button><button className="user" onClick={()=>setUserOpen(!userOpen)}><span>{currentUser.name?.slice(0,1)||'ผ'}</span><div><b>{currentUser.name}</b><small>{currentUser.roleLabel}</small></div><ChevronDown/></button>{userOpen&&<div className="user-menu"><button onClick={logout}><LogOut/> ออกจากระบบ</button></div>}</div></header><main><Outlet/></main><footer>© 2026 CSP Foods Supply Co., Ltd.</footer></div>
     {!locked&&<nav className="mobile-bottom-nav" aria-label="เมนูหลักบนมือถือ"><NavLink to="/dashboard"><LayoutDashboard/><span>หน้าหลัก</span></NavLink><NavLink to="/reports"><ChartNoAxesCombined/><span>รายการ</span></NavLink><NavLink to="/warehouse-map/all"><MapPinned/><span>คลัง</span></NavLink><NavLink to="/settings"><Settings/><span>ตั้งค่า</span></NavLink></nav>}{toast&&<div className="toast">✓ {toast}</div>}
   </div>;
 }
