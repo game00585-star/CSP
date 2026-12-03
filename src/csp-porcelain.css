@@ -113,6 +113,20 @@
 .csp-dock-brand-copy{min-width:0;flex:1;white-space:nowrap;overflow:hidden;transition:opacity 170ms ease-out 120ms}
 .sidebar.collapsed .csp-dock-brand-copy{opacity:0;flex:0;width:0;transition-delay:0s}
 .csp-dock-toggle{display:none}
+.csp-spatial-shell .sidebar{isolation:isolate;perspective:1200px}
+.csp-spatial-prism{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),#ffce7b18,transparent);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));opacity:0;transition:transform 300ms cubic-bezier(.22,1,.36,1),opacity 300ms}
+.csp-spatial-prism[style]{opacity:1}
+.csp-spatial-control{border:1px solid var(--csp-edge);background:var(--csp-solid);color:var(--csp-ink);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.csp-spatial-control[aria-pressed=true]{border-color:var(--csp-accent);color:var(--csp-accent)}
+:root body .app-shell.csp-spatial-shell .sidebar{border-radius:28px!important;background:rgba(255,255,255,.78)!important;backdrop-filter:blur(28px) saturate(160%)}
+:root.dark-theme body .app-shell.csp-spatial-shell .sidebar{background:rgba(20,24,34,.88)!important;border-color:#ffffff2c!important;box-shadow:inset 0 1px 1px #fff3,0 12px 36px #0005!important}
+:root body .app-shell.csp-spatial-shell .sidebar .brand{background:transparent!important;border-color:transparent!important}
+:root body .app-shell.csp-spatial-shell .sidebar .brand-mark{background:linear-gradient(145deg,#ffc33a,#d67b00)!important}
+:root body .app-shell.csp-spatial-shell .sidebar .brand-mark svg{color:#171006}
+.csp-spatial-shell .csp-dock-accordion{transition-duration:380ms,0s;transition-delay:0s,380ms}
+.csp-spatial-shell .csp-dock-accordion[data-open=true]{transition-delay:0s}
+@media(max-width:700px){.csp-spatial-control{display:none}}
+@media(prefers-reduced-motion:reduce){.csp-spatial-prism{display:none}}
 @media(min-width:1024px){
   :root body .app-shell .sidebar .csp-dock-brand{position:relative;gap:8px;padding-inline:8px}
   :root body .app-shell .sidebar .csp-dock-brand .brand-mark{flex:0 0 34px;width:34px;height:34px}
@@ -128,15 +142,15 @@
 }
 @media(min-width:1024px){
   :root body .app-shell{
-    --csp-dock-width:280px;
-    --csp-dock-compact:76px;
+    --csp-dock-width:292px;
+    --csp-dock-compact:84px;
     --csp-dock-ease:cubic-bezier(.22,1,.36,1);
-    --csp-dock-gutter:32px;
+    --csp-dock-gutter:44px;
   }
   :root body .app-shell .sidebar{
-    left:16px;top:12px;bottom:auto;height:calc(100dvh - 24px);
+    left:20px;top:20px;bottom:auto;height:calc(100dvh - 40px);
     width:var(--csp-dock-width);overflow:visible;
-    transition:width 320ms var(--csp-dock-ease);
+    transition:width 450ms var(--csp-dock-ease);
   }
   :root body .app-shell .sidebar.collapsed{width:var(--csp-dock-compact)}
   :root body .app-shell .sidebar:not(.collapsed)+.main-wrap{
@@ -148,7 +162,7 @@
     width:calc(100% - var(--csp-dock-compact) - var(--csp-dock-gutter));
   }
   :root body .app-shell .sidebar+.main-wrap{
-    transition:margin-left 320ms var(--csp-dock-ease),width 320ms var(--csp-dock-ease);
+    transition:margin-left 450ms var(--csp-dock-ease),width 450ms var(--csp-dock-ease);
   }
   :root body .app-shell .sidebar nav{min-height:0;overflow-y:auto;overflow-x:hidden}
 }
