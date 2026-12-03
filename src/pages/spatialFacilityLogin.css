@@ -12,14 +12,19 @@
 .csp-facility-hud{position:relative;z-index:2;width:min(100%,1280px);margin-inline:auto;padding-inline:32px;display:flex;justify-content:space-between;align-items:center}
 .csp-facility-top{padding-top:28px}.csp-facility-bottom{padding-bottom:24px}
 .csp-facility-pill{display:inline-flex;gap:12px;align-items:center;padding:8px 16px;border-radius:16px;background:#ffffffbf;border:1px solid #fffc;backdrop-filter:blur(24px);box-shadow:0 8px 20px #0f172a0d;color:#475569;font-size:12px}
-.csp-facility-top strong{font-size:14px;color:#1e293b}
+html .csp-facility-login .csp-facility-pill strong{color:#334155}
+.csp-facility-top strong{font-size:14px}
 .csp-facility-pill i{width:10px;height:10px;border-radius:50%;background:#e11d24}
 .csp-facility-divider{height:15px;border-left:1px solid #cbd5e1}
 .csp-facility-bottom .csp-facility-pill{padding-block:10px}
 .csp-facility-bottom .csp-facility-pill i{background:#64748b}
 .csp-facility-bottom time{font:600 12px ui-monospace,monospace;color:#334155}
 .csp-facility-version{font-size:11px;color:#475569;padding:6px 12px;border-radius:12px;background:#fff9;backdrop-filter:blur(12px)}
-.csp-facility-login>.csp-facility-workspace{position:relative;z-index:1;flex:none;width:min(100%,1000px);margin:24px auto;padding:0 24px}
+/* The saved app theme styles all main elements; this daylight wrapper is not a surface. */
+html .csp-facility-login>.csp-facility-workspace{
+  position:relative;z-index:1;flex:none;width:min(100%,1000px);margin:24px auto;padding:0 24px;
+  background:transparent;border:none;box-shadow:none;color:inherit;
+}
 .csp-facility-card{
   display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;border-radius:32px;
   background:linear-gradient(145deg,#ffffffdb,#ffffffc7);
