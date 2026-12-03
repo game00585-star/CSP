@@ -13,6 +13,11 @@ export default function LoginPage(){
   const [user,setUser]=useState(''),[pass,setPass]=useState(''),[show,setShow]=useState(false),[remember,setRemember]=useState(true),[error,setError]=useState(''),[loading,setLoading]=useState(false);
   const [introVisible,setIntroVisible]=useState(true),[introLeaving,setIntroLeaving]=useState(false),[introError,setIntroError]=useState(false),[introSource,setIntroSource]=useState(INTRO_1080P);
   const introVideo=useRef(null);
+  useEffect(()=>{
+    if(!introVisible||introLeaving)return undefined;
+    const timeout=window.setTimeout(()=>setIntroVisible(false),12000);
+    return ()=>window.clearTimeout(timeout);
+  },[introVisible,introLeaving]);
   const nav=useNavigate();
   const existingSession=getAuthSession();
   useEffect(()=>{

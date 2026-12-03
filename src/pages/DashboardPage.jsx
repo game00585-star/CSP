@@ -218,20 +218,31 @@ export default function DashboardPage() {
   return (
     <div className="csp-dashboard-v2">
       <div className="csp-dashboard-masthead">
+      <div className="csp-v3-heading">
+      <span className="csp-v3-eyebrow">CSP WAREHOUSE</span>
       <PageHeader
         title="ภาพรวมคลังสินค้า"
         subtitle="ข้อมูลการดำเนินงานล่าสุดของ CSP Foods Supply"
       />
+      </div>
       <details className="csp-shelf-island">
-        <summary><CalendarClock aria-hidden="true" />{alertTotal ? `Shelf Life · ${alertTotal} LOT ต้องตรวจสอบ` : "Shelf Life · ไม่มีรายการแจ้งเตือน"}</summary>
+        <summary><span className="csp-v4-wave" data-alert={Boolean(alertTotal)} aria-hidden="true"><i/><i/><i/><i/><i/></span>{alertTotal ? `Shelf Life · ${alertTotal} LOT ต้องตรวจสอบ` : "Shelf Life · ไม่มีรายการแจ้งเตือน"}</summary>
         <p>หมดอายุ {expired} LOT · ต้องรีบจัดการ {warning} LOT</p>
       </details>
+      <div className="csp-v3-segments" role="group" aria-label="เลือกคลังสำหรับกราฟเปรียบเทียบ">
+        <button type="button" aria-pressed={!chartWarehouse} onClick={() => setChartWarehouse("")}>ทั้งหมด</button>
+        {warehouseGroups.map((group) => (
+          <button type="button" key={group.id} aria-pressed={chartWarehouse === group.id} onClick={() => setChartWarehouse(group.id)}>
+            {group.name}
+          </button>
+        ))}
+      </div>
       </div>
       <div className="stats-grid csp-kpi-featured">
         {featuredCards.map(renderCard)}
       </div>
       <section
-        className={`shelf-alert ${expired ? "critical" : warning ? "warning" : "safe"}`}
+        className={`shelf-alert csp-v3-shelf ${expired ? "critical" : warning ? "warning" : "safe"}`}
       >
         <div className="shelf-alert-head">
           <div className="shelf-icon">
@@ -256,6 +267,9 @@ export default function DashboardPage() {
             </span>
           </div>
         </div>
+      </section>
+      <section className="csp-v4-matrix" aria-labelledby="csp-lot-title">
+        <h2 id="csp-lot-title">รายการ LOT ที่ต้องตรวจสอบ</h2>
         <div className="shelf-table-wrap">
           {shelfLife.length ? (
             <table>

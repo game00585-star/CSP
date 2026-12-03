@@ -1,0 +1,122 @@
+:root.dark-theme .csp-v62-shell{
+      --bg-canvas: #090b10;
+      --bg-radial-1: rgba(245, 158, 11, 0.14);
+      --bg-radial-2: rgba(56, 189, 248, 0.09);
+      --glass-bg: rgba(20, 24, 34, 0.72);
+      --glass-card: rgba(26, 32, 46, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-specular: rgba(255, 255, 255, 0.25);
+      --glass-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --hover-bg: rgba(255, 255, 255, 0.06);
+      --input-bg: rgba(15, 23, 42, 0.65);
+      --active-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.24) 0%, rgba(217, 119, 6, 0.12) 100%);
+      --active-border: rgba(251, 191, 36, 0.45);
+      --active-text: #fcd34d;
+      --active-glow: 0 10px 25px -5px rgba(245, 158, 11, 0.32);
+      --sub-line: rgba(255, 255, 255, 0.1);
+      --pill-bg: rgba(30, 41, 59, 0.85);
+      --table-stripe: rgba(255, 255, 255, 0.02);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --info: #38bdf8;
+    }
+:root:not(.dark-theme) .csp-v62-shell{
+      --bg-canvas: #f1f5f9;
+      --bg-radial-1: rgba(245, 158, 11, 0.15);
+      --bg-radial-2: rgba(14, 165, 233, 0.11);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-card: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-specular: rgba(255, 255, 255, 0.9);
+      --glass-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --hover-bg: rgba(15, 23, 42, 0.045);
+      --input-bg: rgba(241, 245, 249, 0.9);
+      --active-bg: linear-gradient(135deg, rgba(254, 243, 199, 0.95) 0%, rgba(253, 230, 138, 0.75) 100%);
+      --active-border: rgba(245, 158, 11, 0.45);
+      --active-text: #b45309;
+      --active-glow: 0 10px 22px -6px rgba(245, 158, 11, 0.28);
+      --sub-line: rgba(15, 23, 42, 0.1);
+      --pill-bg: rgba(255, 255, 255, 0.9);
+      --table-stripe: rgba(15, 23, 42, 0.02);
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --info: #0284c7;
+    }
+:root body .app-shell.csp-v62-shell{background:radial-gradient(circle at 15% 20%,var(--bg-radial-1),transparent 42%),radial-gradient(circle at 85% 80%,var(--bg-radial-2),transparent 45%),var(--bg-canvas)}
+:root body .app-shell.csp-v62-shell .sidebar{background:var(--glass-bg)!important;border:1px solid var(--glass-border)!important;box-shadow:var(--glass-shadow)!important;backdrop-filter:blur(28px) saturate(160%);font-family:Prompt,"Noto Sans Thai",sans-serif;color:var(--text-primary)!important}
+.csp-v62-shell .sidebar::before{content:"";position:absolute;inset:0;border-radius:28px;padding:1px;background:linear-gradient(145deg,var(--glass-specular),transparent 45%,rgba(245,158,11,.18));mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}
+:root body .app-shell.csp-v62-shell .main-wrap{background:transparent!important;min-width:0}
+:root body .app-shell.csp-v62-shell .main-wrap>header{background:var(--glass-bg)!important;border:1px solid var(--glass-border);border-radius:24px;backdrop-filter:blur(28px) saturate(160%)}
+:root body .app-shell.csp-v62-shell .sidebar nav .nav-item{font-size:13.5px;font-weight:500;border-radius:15px;overflow:hidden;position:relative;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s ease}
+:root body .app-shell.csp-v62-shell .sidebar .subnav a{font-size:13px;border-radius:11px;position:relative;overflow:hidden}
+:root body .app-shell.csp-v62-shell .sidebar nav :is(.nav-item,.subnav a):not(.active){color:var(--text-secondary)!important}
+:root body .app-shell.csp-v62-shell .sidebar nav :is(.nav-item,.subnav a).active{color:var(--active-text)!important;font-weight:600}
+.csp-v62-shell .csp-dock-pill{background:var(--active-bg)!important;border:1px solid var(--active-border);box-shadow:var(--active-glow)!important}
+.csp-v62-shell .sidebar nav .nav-item:hover{transform:translateX(3px)}
+.csp-v62-shell .sidebar nav .nav-item:hover>svg:first-child{transform:scale(1.12)}
+.csp-v62-shell .sidebar nav .nav-item:active{transform:scale(.97)}
+.csp-v62-shell .csp-dock-accordion{transition-duration:400ms,0s;transition-delay:0s,400ms}
+.csp-v62-shell .csp-dock-accordion[data-open=true]{transition-delay:0s}
+.csp-v62-ripple{position:absolute;pointer-events:none;width:48px;height:48px;border-radius:50%;background:#fbbf2466;transform:translate(-50%,-50%) scale(0);animation:csp-v62-ripple 650ms ease-out forwards}
+@keyframes csp-v62-ripple{to{opacity:0;transform:translate(-50%,-50%) scale(3.5)}}
+@media(min-width:1024px){
+ :root body .app-shell.csp-v62-shell .sidebar:not(.collapsed){padding:20px 14px}
+ :root body .app-shell.csp-v62-shell .sidebar.collapsed{padding:20px 12px}
+ :root body .app-shell.csp-v62-shell .sidebar .csp-dock-brand .brand-mark{width:40px;height:40px;flex-basis:40px;border-radius:13px}
+ :root body .app-shell.csp-v62-shell .sidebar .csp-dock-brand b{font-size:16px;font-weight:700}
+ :root body .app-shell.csp-v62-shell .sidebar .csp-dock-brand small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.csp-v62-shell .sidebar nav .nav-item,.csp-v62-shell .csp-dock-accordion{transition:none!important}.csp-v62-ripple{display:none}}
+
+/* V6.3: one backdrop behind the authenticated shell, not the legacy WebGL canvas. */
+@property --csp-sc-canvas{syntax:'<color>';inherits:false;initial-value:#f1f5f9}
+@property --csp-sc-amber{syntax:'<color>';inherits:false;initial-value:rgba(245,158,11,.15)}
+@property --csp-sc-blue{syntax:'<color>';inherits:false;initial-value:rgba(14,165,233,.11)}
+:root body:has(.csp-v62-shell) .csp-ambient-background{display:none}
+:root body .csp-app-content:has(.csp-v62-shell){isolation:auto;background:transparent}
+:root body .app-shell.csp-v62-shell{
+  --csp-sc-canvas:var(--bg-canvas);
+  --csp-sc-amber:var(--bg-radial-1);
+  --csp-sc-blue:var(--bg-radial-2);
+  background:
+    radial-gradient(circle at 15% 20%,var(--csp-sc-amber),transparent 42%),
+    radial-gradient(circle at 85% 80%,var(--csp-sc-blue),transparent 45%),
+    var(--csp-sc-canvas)!important;
+  background-attachment:fixed!important;
+  transition:--csp-sc-canvas 400ms ease,--csp-sc-amber 400ms ease,--csp-sc-blue 400ms ease,color 400ms ease;
+}
+:root body .app-shell.csp-v62-shell .main-wrap,
+:root body .app-shell.csp-v62-shell .main-wrap>main,
+:root body .app-shell.csp-v62-shell .main-wrap>footer{
+  background:transparent!important;backdrop-filter:none;
+}
+:root:is(.dark-theme,:not(.dark-theme)) body .app-shell.csp-v62-shell .sidebar{
+  background:var(--glass-bg)!important;
+  border-color:var(--glass-border)!important;
+  box-shadow:var(--glass-shadow)!important;
+  transition:width 450ms cubic-bezier(.22,1,.36,1),background-color 400ms ease,border-color 400ms ease,box-shadow 400ms ease,color 400ms ease,transform 180ms ease-out;
+}
+:root body .app-shell.csp-v62-shell .main-wrap>header{
+  transition:background-color 400ms ease,border-color 400ms ease,color 400ms ease;
+}
+.csp-v62-shell .sidebar .csp-spatial-prism{
+  inset:0;transform:none;z-index:1;
+  background:radial-gradient(circle 220px at var(--mx,50%) var(--my,30%),rgba(255,255,255,.09),transparent 75%);
+}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :root body .app-shell.csp-v62-shell .sidebar{
+    transform:perspective(1200px) rotateX(var(--dock-rx,0deg)) rotateY(var(--dock-ry,0deg));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :root body .app-shell.csp-v62-shell,
+  :root body .app-shell.csp-v62-shell :is(.sidebar,.main-wrap>header){transition:none!important}
+}
