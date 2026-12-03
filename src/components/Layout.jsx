@@ -58,10 +58,17 @@ export default function Layout(){
     frame.current=requestAnimationFrame(()=>{
       const style=prism.current?.style;if(!style)return;
       style.setProperty('--mx',`${x*100}%`);style.setProperty('--my',`${y*100}%`);
-      style.setProperty('--rx',`${(0.5-y)*6}deg`);style.setProperty('--ry',`${(x-0.5)*6}deg`);
+      const dock=prism.current?.parentElement?.style;
+      dock?.setProperty('--dock-rx',`${Math.max(-4,Math.min(4,(0.5-y)*8))}deg`);
+      dock?.setProperty('--dock-ry',`${Math.max(-5,Math.min(5,(x-0.5)*10))}deg`);
     });
   };
-  const resetPrism=()=>{cancelAnimationFrame(frame.current);prism.current?.removeAttribute('style')};
+  const resetPrism=()=>{
+    cancelAnimationFrame(frame.current);
+    prism.current?.removeAttribute('style');
+    prism.current?.parentElement?.style.removeProperty('--dock-rx');
+    prism.current?.parentElement?.style.removeProperty('--dock-ry');
+  };
   const dockNav=useRef(null);
   const [pill,setPill]=useState(null);
   useLayoutEffect(()=>{
