@@ -100,6 +100,62 @@
 @media(max-width:1150px){:root body .csp-dashboard-v2 .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){:root body .csp-dashboard-v2 .stats-grid,.csp-shelf-overview{grid-template-columns:minmax(0,1fr)}}
 
+/* Fluid dock dimensions and motion. The original edge toggle stays in place. */
+.app-shell .sidebar{display:flex;flex-direction:column;min-height:0}
+.app-shell .sidebar :is(.brand,.sidebar-profile,.logout){flex-shrink:0}
+.app-shell .sidebar nav{position:relative;isolation:isolate;min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
+.csp-dock-pill{position:absolute;inset:0 2px auto;z-index:-1;pointer-events:none;border-radius:10px;background:#f5e5b7;transition:transform 280ms cubic-bezier(.22,1,.36,1),height 260ms cubic-bezier(.22,1,.36,1)}
+:root.dark-theme .csp-dock-pill{background:linear-gradient(100deg,#ba882c66,#76472d66);box-shadow:inset 0 0 0 1px #ffc25566}
+:root body .app-shell .sidebar nav:has(.csp-dock-pill) :is(.nav-item.active,.subnav a.active){background:transparent!important;box-shadow:none!important}
+.csp-dock-accordion{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 260ms cubic-bezier(.22,1,.36,1),visibility 0s 260ms}
+.csp-dock-accordion[data-open=true]{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.csp-dock-accordion>.subnav{min-height:0;overflow:hidden;margin-block:0!important}
+.csp-dock-brand-copy{min-width:0;flex:1;white-space:nowrap;overflow:hidden;transition:opacity 170ms ease-out 120ms}
+.sidebar.collapsed .csp-dock-brand-copy{opacity:0;flex:0;width:0;transition-delay:0s}
+.csp-dock-toggle{display:none}
+@media(min-width:1024px){
+  :root body .app-shell .sidebar .csp-dock-brand{position:relative;gap:8px;padding-inline:8px}
+  :root body .app-shell .sidebar .csp-dock-brand .brand-mark{flex:0 0 34px;width:34px;height:34px}
+  :root body .app-shell .sidebar .csp-dock-toggle{display:grid;place-items:center;flex:0 0 26px;width:26px;height:28px;padding:0;border:1px solid var(--csp-edge);border-radius:8px;background:var(--csp-solid);color:var(--csp-ink)}
+  :root body .app-shell .sidebar .csp-dock-toggle svg{width:18px;height:18px}
+  :root body .app-shell .sidebar.collapsed .csp-dock-brand{flex-direction:column;justify-content:center;padding:6px;gap:4px}
+  :root body .app-shell .sidebar.collapsed .csp-dock-brand .brand-mark{flex-basis:34px}
+  :root body .app-shell .sidebar nav .nav-item{font-size:14px}
+  :root body .app-shell .sidebar nav .nav-item>svg:first-child{width:19px;height:19px;flex:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .csp-dock-pill,.csp-dock-accordion,.csp-dock-brand-copy{transition:none!important}
+}
+@media(min-width:1024px){
+  :root body .app-shell{
+    --csp-dock-width:280px;
+    --csp-dock-compact:76px;
+    --csp-dock-ease:cubic-bezier(.22,1,.36,1);
+    --csp-dock-gutter:32px;
+  }
+  :root body .app-shell .sidebar{
+    left:16px;top:12px;bottom:auto;height:calc(100dvh - 24px);
+    width:var(--csp-dock-width);overflow:visible;
+    transition:width 320ms var(--csp-dock-ease);
+  }
+  :root body .app-shell .sidebar.collapsed{width:var(--csp-dock-compact)}
+  :root body .app-shell .sidebar:not(.collapsed)+.main-wrap{
+    margin-left:calc(var(--csp-dock-width) + var(--csp-dock-gutter));
+    width:calc(100% - var(--csp-dock-width) - var(--csp-dock-gutter));
+  }
+  :root body .app-shell .sidebar.collapsed+.main-wrap{
+    margin-left:calc(var(--csp-dock-compact) + var(--csp-dock-gutter));
+    width:calc(100% - var(--csp-dock-compact) - var(--csp-dock-gutter));
+  }
+  :root body .app-shell .sidebar+.main-wrap{
+    transition:margin-left 320ms var(--csp-dock-ease),width 320ms var(--csp-dock-ease);
+  }
+  :root body .app-shell .sidebar nav{min-height:0;overflow-y:auto;overflow-x:hidden}
+}
+@media(min-width:1024px) and (prefers-reduced-motion:reduce){
+  :root body .app-shell .sidebar,
+  :root body .app-shell .sidebar+.main-wrap{transition:none!important}
+}
 /* V4.1: keep legacy dark foreground rules out of the porcelain theme. */
 :root:not(.dark-theme){
   --lm-text-primary:#111827;--lm-text-secondary:#475569;
@@ -237,9 +293,6 @@
   border-color:#a79668!important;box-shadow:inset 0 0 19px #e9a83336,0 0 17px #da9b3025!important;
 }
 @media(min-width:1024px){
-  body .app-shell:has(.csp-dashboard-v2){--v3-dock:clamp(235px,18.6vw,310px)}
-  body .app-shell:has(.csp-dashboard-v2) .sidebar:not(.collapsed){width:var(--v3-dock);top:12px;bottom:auto;left:16px;height:calc(100dvh - 24px);overflow:visible}
-  body .app-shell:has(.csp-dashboard-v2) .sidebar:not(.collapsed)+.main-wrap{margin-left:calc(var(--v3-dock) + 24px);width:calc(100% - var(--v3-dock) - 24px)}
 }
 .csp-dashboard-v2 .csp-dashboard-masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;margin-bottom:16px}
 .csp-v3-eyebrow{font-size:clamp(16px,1.5vw,25px);font-weight:700;color:var(--csp-accent)}
