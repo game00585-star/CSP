@@ -1,0 +1,120 @@
+:root:not(.dark-theme) .csp-v62-shell :is(.sidebar.collapsed,.csp-pill-tooltip){
+      /* Light Mode - พื้นหลังโทนครีมอุ่นละมุน & กระจกขาวนวล */
+      --bg-page: radial-gradient(circle at 42% 35%, #fdfaf5 0%, #f2e6d5 100%);
+      --sidebar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 246, 238, 0.88) 100%);
+      --sidebar-border: rgba(255, 255, 255, 0.95);
+      --sidebar-shadow:
+        0 22px 48px rgba(196, 152, 96, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+      --ambient-glow: rgba(245, 166, 35, 0.14);
+
+      /* ปุ่ม Active หลัก (แคปซูลโค้งมน Gradient ส้มทอง) */
+      --active-pill-bg: linear-gradient(135deg, #f7b733 0%, #e68a1e 100%);
+      --active-pill-shadow: 0 8px 18px rgba(230, 138, 30, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      --active-pill-icon: #ffffff;
+
+      /* ไฮไลต์ปุ่มหมวดหมู่ 4 ช่องตามภาพ */
+      --sub-pill-bg: rgba(245, 176, 65, 0.22);
+      --sub-pill-border: rgba(230, 145, 40, 0.35);
+
+      /* สีไอคอน & โต้ตอบ */
+      --icon-color: #d68928;
+      --icon-muted: #8a94a6;
+      --icon-logout: #d96b43;
+      --hover-bg: rgba(245, 176, 65, 0.14);
+      --divider-color: rgba(214, 137, 40, 0.18);
+
+      /* Tooltip & ปุ่มสลับโหมด */
+      --tooltip-bg: rgba(255, 255, 255, 0.95);
+      --tooltip-text: #8c5311;
+      --tooltip-border: rgba(230, 145, 40, 0.25);
+      --toggle-bg: rgba(255, 255, 255, 0.88);
+      --toggle-text: #b86b14;
+    }
+:root.dark-theme .csp-v62-shell :is(.sidebar.collapsed,.csp-pill-tooltip){
+      /* Dark Mode - พื้นหลังกรมท่าเข้ม & กระจกใสพร้อมแสงฟุ้งสีส้มอุ่น */
+      --bg-page: radial-gradient(circle at 50% 45%, #192231 0%, #0e141e 100%);
+      --sidebar-bg: linear-gradient(180deg, rgba(44, 52, 66, 0.62) 0%, rgba(28, 34, 46, 0.74) 100%);
+      --sidebar-border: rgba(255, 255, 255, 0.15);
+      --sidebar-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.48),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      --ambient-glow: rgba(245, 158, 66, 0.36);
+
+      /* ปุ่ม Active หลัก (Gradient ส้มพีชละมุน) */
+      --active-pill-bg: linear-gradient(135deg, #f3a176 0%, #e07a52 100%);
+      --active-pill-shadow: 0 8px 22px rgba(224, 122, 82, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      --active-pill-icon: #ffffff;
+
+      /* ไฮไลต์ปุ่มหมวดหมู่ 4 ช่องตามภาพ */
+      --sub-pill-bg: rgba(245, 166, 66, 0.18);
+      --sub-pill-border: rgba(245, 166, 66, 0.35);
+
+      /* สีไอคอน & โต้ตอบ */
+      --icon-color: #eba03b;
+      --icon-muted: #7f8ea3;
+      --icon-logout: #e07a7a;
+      --hover-bg: rgba(255, 255, 255, 0.08);
+      --divider-color: rgba(255, 255, 255, 0.12);
+
+      /* Tooltip & ปุ่มสลับโหมด */
+      --tooltip-bg: rgba(30, 37, 48, 0.94);
+      --tooltip-text: #f7c588;
+      --tooltip-border: rgba(245, 166, 66, 0.28);
+      --toggle-bg: rgba(36, 44, 58, 0.85);
+      --toggle-text: #f5b35c;
+    }
+@media(min-width:1024px){
+  :root body .app-shell.csp-v62-shell{--csp-dock-compact:66px}
+  :root:is(.dark-theme,:not(.dark-theme)) body .app-shell.csp-v62-shell .sidebar.collapsed{
+    width:66px;padding:12px 0;border-radius:999px!important;align-items:center;gap:7px;
+    background:var(--sidebar-bg)!important;border:1px solid var(--sidebar-border)!important;
+    box-shadow:var(--sidebar-shadow)!important;backdrop-filter:blur(20px);overflow:visible;
+    font-family:Prompt,"Noto Sans Thai",sans-serif;
+  }
+  .csp-v62-shell .sidebar.collapsed::before{
+    inset:auto;width:140px;height:min(360px,66%);top:50%;left:50%;transform:translate(-50%,-50%);
+    mask:none;background:var(--ambient-glow);padding:0;filter:blur(42px);border-radius:50%;z-index:-1;
+  }
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed .csp-dock-brand{
+    width:44px;padding:0;gap:0;min-height:44px;margin:0;border:0;background:none!important;
+  }
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed .brand-mark{display:none}
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed .csp-dock-toggle{
+    width:44px;height:44px;flex:0 0 44px;border:0;border-radius:15px;
+    background:var(--active-pill-bg);box-shadow:var(--active-pill-shadow);color:var(--active-pill-icon);
+  }
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed nav{
+    display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;padding:0;scrollbar-width:none;
+  }
+  .csp-v62-shell .sidebar.collapsed nav::-webkit-scrollbar{display:none}
+  .csp-v62-shell .sidebar.collapsed :is(.csp-dock-pill,.csp-dock-accordion,.nav-section-label){display:none}
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed .nav-group{flex:none;padding:0;margin:0;border:0;background:none!important}
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed .nav-item{
+    width:44px;height:44px;min-height:44px;flex:0 0 44px;margin:0;padding:0;
+    display:flex;align-items:center;justify-content:center;position:relative;
+    background:transparent!important;border:1px solid transparent!important;border-radius:15px;
+    color:var(--icon-color)!important;
+    transition:background-color .28s ease,color .28s ease,transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease;
+  }
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed :is(.nav-item,.csp-dock-toggle) svg{
+    width:21px;height:21px;stroke-width:1.85;color:inherit;margin:0;flex:none;
+  }
+  .csp-v62-shell .sidebar.collapsed .nav-button svg:last-child:not(:first-child){display:none}
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed nav:has(.csp-dock-pill) .nav-item.active{
+    background:var(--active-pill-bg)!important;color:var(--active-pill-icon)!important;
+    box-shadow:var(--active-pill-shadow)!important;transform:scale(1.04);
+  }
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed .nav-item:hover:not(.active){background:var(--hover-bg)!important;transform:scale(1.06)}
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed .nav-item:active{transform:scale(.95)}
+  :root body .app-shell.csp-v62-shell .sidebar.collapsed .logout{color:var(--icon-logout)!important}
+  .csp-pill-tooltip{position:fixed;z-index:1000;padding:6px 14px;border-radius:12px;
+    background:var(--tooltip-bg);border:1px solid var(--tooltip-border);color:var(--tooltip-text);
+    font:500 13px Prompt,"Noto Sans Thai",sans-serif;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.12);
+    backdrop-filter:blur(10px);pointer-events:none;transform:translateY(-50%);
+    animation:csp-pill-tooltip-in .25s cubic-bezier(.22,1,.36,1) both}
+}
+@media(max-width:1023px){.csp-pill-tooltip{display:none}}
+@keyframes csp-pill-tooltip-in{from{opacity:0;transform:translate(-8px,-50%) scale(.96)}to{opacity:1;transform:translate(0,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.csp-pill-tooltip{animation:none}.csp-v62-shell .sidebar.collapsed .nav-item{transition:none!important}}
+
