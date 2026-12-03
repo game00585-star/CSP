@@ -2,6 +2,7 @@ import React from 'react';import ReactDOM from 'react-dom/client';import App fro
 import './desktop-premium.css';
 import './csp-porcelain.css';
 import './csp-v62.css';
+import './csp-pill-sidebar.css';
 import {readCspDarkTheme} from './cspTheme';
 
 document.documentElement.classList.toggle('dark-theme',readCspDarkTheme());
