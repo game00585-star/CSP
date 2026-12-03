@@ -1,0 +1,78 @@
+.csp-facility-login{
+  position:relative;isolation:isolate;min-height:100dvh;width:100%;
+  display:flex;flex-direction:column;justify-content:space-between;
+  color:#0f172a;background:#dce8f5;color-scheme:light;
+  font:14px/1.5 "Plus Jakarta Sans","IBM Plex Sans Thai","Noto Sans Thai",sans-serif;
+}
+.csp-facility-login :is(button,input){font:inherit}
+.csp-facility-sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(#9cc2e6,#cfe2f3,#ebf2f7)}
+.csp-facility-sun{position:absolute;top:48px;right:18%;width:288px;height:288px;border-radius:50%;background:#fef3c7b3;filter:blur(90px)}
+.csp-facility-scene{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+.csp-facility-scrim{position:absolute;inset:0;background:linear-gradient(to top right,#0f172a33,transparent,#ffffff40)}
+.csp-facility-hud{position:relative;z-index:2;width:min(100%,1280px);margin-inline:auto;padding-inline:32px;display:flex;justify-content:space-between;align-items:center}
+.csp-facility-top{padding-top:28px}.csp-facility-bottom{padding-bottom:24px}
+.csp-facility-pill{display:inline-flex;gap:12px;align-items:center;padding:8px 16px;border-radius:16px;background:#ffffffbf;border:1px solid #fffc;backdrop-filter:blur(24px);box-shadow:0 8px 20px #0f172a0d;color:#475569;font-size:12px}
+html .csp-facility-login .csp-facility-pill strong{color:#334155}
+.csp-facility-top strong{font-size:14px}
+.csp-facility-pill i{width:10px;height:10px;border-radius:50%;background:#e11d24}
+.csp-facility-divider{height:15px;border-left:1px solid #cbd5e1}
+.csp-facility-bottom .csp-facility-pill{padding-block:10px}
+.csp-facility-bottom .csp-facility-pill i{background:#64748b}
+.csp-facility-bottom time{font:600 12px ui-monospace,monospace;color:#334155}
+.csp-facility-version{font-size:11px;color:#475569;padding:6px 12px;border-radius:12px;background:#fff9;backdrop-filter:blur(12px)}
+/* The saved app theme styles all main elements; this daylight wrapper is not a surface. */
+html .csp-facility-login>.csp-facility-workspace{
+  position:relative;z-index:1;flex:none;width:min(100%,1000px);margin:24px auto;padding:0 24px;
+  background:transparent;border:none;box-shadow:none;color:inherit;
+}
+.csp-facility-card{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;border-radius:32px;
+  background:linear-gradient(145deg,#ffffffdb,#ffffffc7);
+  backdrop-filter:blur(32px) saturate(170%);border:1px solid #ffffffeb;
+  box-shadow:0 32px 75px -15px #0f172a3d,inset 0 1px 1px #fffffffa,inset 0 -1px 1px #a3a8ae40;
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
+}
+.csp-facility-brand{
+  position:relative;overflow:hidden;min-height:490px;padding:40px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(to bottom right,#dc1c24,#c8141b,#980c12);color:#fff;
+}
+.csp-facility-brand::after{content:"";position:absolute;right:-96px;bottom:-96px;width:288px;height:288px;border-radius:50%;border:24px solid #ffffff14;pointer-events:none}
+.csp-facility-brand>div{position:relative;z-index:1}
+.csp-facility-logo{display:inline-flex;align-items:center;background:white;padding:12px 20px;border-radius:16px;box-shadow:0 8px 15px #0003;margin-bottom:32px}
+.csp-facility-tag{display:inline-flex;margin-bottom:24px;padding:6px 14px;border-radius:999px;background:#0003;border:1px solid #ffffff1a;color:#fff;font:600 11px/1.5 "Plus Jakarta Sans",sans-serif;letter-spacing:.14em}
+.csp-facility-login .csp-facility-brand h1{margin:0;font-size:38px;line-height:1.14;letter-spacing:-.02em;color:white;font-weight:800}
+.csp-facility-brand-line{height:1px;background:#fff3;margin-top:40px}
+.csp-facility-form-panel{display:flex;flex-direction:column;justify-content:center;padding:44px;background:linear-gradient(160deg,#ffffffd9,#f8fafcc7);backdrop-filter:blur(32px) saturate(165%);box-shadow:inset 1px 0 #ffffffbf}
+.csp-facility-form-heading{margin-bottom:24px}
+.csp-facility-form-heading>span{font-size:11px;font-weight:700;letter-spacing:.18em;color:#e11d24}
+.csp-facility-login .csp-facility-form-heading h2{margin:2px 0 0;font:700 30px/1.2 Prompt,"IBM Plex Sans Thai","Noto Sans Thai",sans-serif;color:#0f172a}
+.csp-facility-form-heading p{margin:4px 0 0;color:#475569}
+.csp-facility-form-panel form{display:grid;gap:16px}
+.csp-facility-form-panel form label{display:block;color:#334155;font-size:12px;font-weight:600;margin-bottom:6px}
+.csp-facility-field{position:relative;display:flex;align-items:center}
+.csp-facility-field>svg{position:absolute;left:14px;color:#8295b2;width:20px;height:20px;pointer-events:none}
+.csp-facility-login .csp-facility-field input{width:100%;height:50px;background:#ffffffd9;color:#0f172a;border:1px solid #cbd5e1;border-radius:12px;padding:0 44px}
+.csp-facility-field input::placeholder{color:#64748b}
+.csp-facility-login .csp-facility-field input:focus{outline:0;border-color:#e11d24;box-shadow:0 0 0 4px #e11d2426;background:#fff}
+.csp-facility-field button{position:absolute;right:12px;display:grid;place-items:center;border:0;background:none;color:#64748b;cursor:pointer}
+.csp-facility-field button svg{width:20px;height:20px}
+.csp-facility-options,.csp-facility-password-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.csp-facility-options{padding-top:4px}
+.csp-facility-options label{display:flex!important;align-items:center;gap:10px;margin:0!important;font-size:14px!important}
+.csp-facility-options input{width:16px;height:16px;min-height:0;margin:0;padding:0;accent-color:#e11d24}
+.csp-facility-options button{background:none;border:0;color:#b91319;font-size:12px;font-weight:600;cursor:pointer}
+.csp-facility-options button:hover{text-decoration:underline}
+.csp-facility-password-label span{display:flex;align-items:center;gap:4px;font-size:11px;color:#854d0e;background:#fef3c7;padding:0 6px;border-radius:6px}
+.csp-facility-password-label svg,.csp-facility-submit svg{width:16px;height:16px}
+.csp-facility-login .csp-facility-submit{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:12px;background:linear-gradient(90deg,#e11d24,#f0262e);box-shadow:0 8px 15px #e11d244d;color:white;font-weight:600;cursor:pointer}
+.csp-facility-submit::after{content:"";position:absolute;inset:0 auto 0 -100%;width:60%;background:linear-gradient(90deg,transparent,#ffffff47,transparent);transform:skewX(-22deg);transition:left .65s ease;pointer-events:none}
+.csp-facility-submit:hover::after{left:140%}
+.csp-facility-submit:disabled{opacity:.7;cursor:wait}
+.csp-facility-note{margin:24px 0 0;text-align:center;color:#475569;font-size:11px}
+.csp-facility-error,.csp-facility-help{margin:0;padding:8px 12px;border-radius:8px;background:#fef2f2;color:#991b1b}
+.csp-facility-help{background:#f1f5f9;color:#334155}
+@media(prefers-reduced-motion:reduce){
+  .csp-facility-scene,.csp-facility-card{transform:none!important;transition:none}
+  .csp-facility-submit::after{display:none}
+}
