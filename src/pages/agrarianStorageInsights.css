@@ -1,0 +1,42 @@
+.agrarian-board {
+  --insight-paper:#fff4dc;--insight-bottom:#faebd0;--insight-border:#d8ad6d;
+  --insight-ink:#38200f;--insight-head:#e8c899;--insight-grid:#daba8e;--insight-axis:#795031;
+  --insight-row:#fff8eb;--insight-alt:#f8ecd8;--insight-shadow:#86551b45;
+  --insight-wood:linear-gradient(180deg,#ef9c394d,#6e34125e),url('../assets/agrarian-woodgrain.webp') repeat-x center/auto 100%,#874515;
+}
+.dark-theme .agrarian-board,[data-theme='dark'] .agrarian-board {
+  --insight-paper:#332016;--insight-bottom:#27180f;--insight-border:#8e6541;
+  --insight-ink:#fff0d5;--insight-head:#57371f;--insight-grid:#725033;--insight-axis:#d0a77f;
+  --insight-row:#382319;--insight-alt:#2d1d14;--insight-shadow:#0e080685;
+  --insight-wood:linear-gradient(180deg,#5e301549,#1a0b08af),url('../assets/agrarian-woodgrain.webp') repeat-x center/auto 100%,#512a14;
+}
+.agrarian-board .agrarian-tools,.agrarian-board .agrarian-insight-card {
+  min-width:0;color:var(--insight-ink);border:1px solid var(--insight-border);
+  background:radial-gradient(ellipse at 28% 14%,#ffc46911,transparent 70%),linear-gradient(135deg,var(--insight-paper),var(--insight-bottom));
+  box-shadow:inset 0 1px 2px #fff5d999,0 5px 9px var(--insight-shadow);
+}
+.agrarian-board .agrarian-tools{padding:8px 12px;gap:12px;border-radius:14px;margin-block:14px}
+.agrarian-board .agrarian-tools label{font-weight:700}.agrarian-board .agrarian-tools label svg{color:#a95c12;width:19px;height:19px}
+.agrarian-board .agrarian-tools input,.agrarian-board .agrarian-storage-insights select{background:var(--insight-row);color:var(--insight-ink);border:1px solid var(--insight-border);border-radius:10px;min-height:40px;padding:6px 10px;box-shadow:inset 0 1px 3px var(--insight-shadow)}
+.agrarian-board .agrarian-tools > button.btn.secondary{min-height:42px;border:1px solid #ce913e;border-radius:11px;background:var(--insight-wood);color:#fff7e6;box-shadow:inset 0 2px 2px #ffde9b8c,0 3px 4px #68390c75;font-weight:700;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.agrarian-board .agrarian-tools > button.btn.secondary svg{color:inherit}.agrarian-board .agrarian-tools > button.btn.secondary:hover{transform:translateY(-1px)}.agrarian-board .agrarian-tools > button.btn.secondary:active{transform:translateY(1px)}
+.agrarian-storage-insights{display:grid;gap:14px}.agrarian-insight-grid{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:14px}
+.agrarian-board .agrarian-insight-card{border-radius:20px;overflow:hidden}
+.agrarian-board .agrarian-insight-heading{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;isolation:isolate;padding:8px 52px 8px 16px;background:var(--insight-wood);border-bottom:2px solid #ae662c;color:#fff8ea;font-size:clamp(15px,1.55cqi,24px);line-height:1.3;font-weight:750;text-shadow:0 1px 2px #301508;box-shadow:inset 0 2px 2px #ffdf9a85}
+.agrarian-insight-heading > svg:first-child{width:1.25em;height:1.25em;flex:none;color:#ffe09a;filter:drop-shadow(0 1px 1px #482004)}
+.agrarian-insight-heading .agrarian-wheat{position:absolute;right:10px;bottom:-2px;width:48px;height:44px;transform:rotate(15deg);color:#ffcf67;fill:#b9731b;stroke-width:1.25;filter:drop-shadow(0 2px 2px #391b08)}
+.agrarian-board .agrarian-storage-insights .agrarian-donut{position:relative;width:100%;height:clamp(164px,15cqi,225px);margin:0;padding:0;display:block}
+.agrarian-board .agrarian-storage-insights .agrarian-donut-total{pointer-events:none;position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--insight-ink);line-height:1.25}
+.agrarian-donut-total b{font-size:clamp(26px,3cqi,44px)}.agrarian-donut-total span{font-size:13px}
+.agrarian-board .agrarian-chart-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 12px;padding:3px 8px 12px;color:var(--insight-ink);font-size:clamp(11px,1.2cqi,16px)}
+.agrarian-board .agrarian-chart-legend span{display:flex;gap:5px;align-items:center;color:inherit}.agrarian-chart-legend i{display:inline-block;width:12px;height:12px;border-radius:100%}
+.agrarian-bar{height:clamp(184px,17cqi,235px);padding:8px 10px 0;min-width:0}.agrarian-legend-label{color:var(--insight-ink)}.agrarian-unit{display:flex;justify-content:center;align-items:center;gap:6px;padding:0 6px 8px;font-size:12px}.agrarian-board .agrarian-unit select{min-height:28px;padding-block:2px}
+.agrarian-activity-scroll{overflow:auto;margin:8px 12px 0;border:1px solid var(--insight-border);border-radius:12px}
+.agrarian-board .agrarian-activity table{width:100%;min-width:560px;border-collapse:collapse;color:var(--insight-ink);font-size:clamp(13px,1.2cqi,17px)}
+.agrarian-board .agrarian-activity :is(th,td){padding:6px 12px;text-align:start;color:var(--insight-ink);border:0;border-bottom:1px solid var(--insight-grid);line-height:1.25}
+.agrarian-board .agrarian-activity th{font-weight:750;background:var(--insight-head)}.agrarian-board .agrarian-activity td{background:var(--insight-row)}.agrarian-board .agrarian-activity tr:nth-child(even) td{background:var(--insight-alt)}.agrarian-board .agrarian-activity tr:last-child td{border-bottom:0}
+.agrarian-board .agrarian-pagination,.agrarian-pagination div,.agrarian-pagination label,.agrarian-pagination > span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.agrarian-board .agrarian-pagination{justify-content:space-between;padding:8px 12px;color:var(--insight-ink);font-size:13px}.agrarian-pagination > span svg{width:18px;color:#c58523}.agrarian-board .agrarian-pagination select{min-height:36px}
+.agrarian-board .agrarian-pagination button{min-width:36px;min-height:36px;display:grid;place-items:center;border:1px solid var(--insight-border);border-radius:9px;background:var(--insight-paper);color:var(--insight-ink);cursor:pointer}.agrarian-board .agrarian-pagination button:disabled{opacity:.45;cursor:default}.agrarian-pagination button svg{width:17px}
+@container(max-width:720px){.agrarian-insight-grid{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:440px){.agrarian-board .agrarian-tools input{flex:1 1 120px}.agrarian-board .agrarian-tools > button.btn.secondary{width:100%}.agrarian-board .agrarian-pagination{gap:6px}.agrarian-bar{padding-inline:0}}
+@media(prefers-reduced-motion:reduce){.agrarian-board .agrarian-tools > button.btn.secondary{transition:none;transform:none}}
