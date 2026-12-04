@@ -3,18 +3,18 @@
   --spatial-surface:#ffffffe0;--spatial-control:#f7f8fc;--spatial-label:#f8f9fd;
   --spatial-shadow:0 7px 24px #26334f1f;--spatial-accent:#946000;--spatial-accent-ink:#211500;
   --spatial-active:linear-gradient(180deg,#ffe6a0,#edaf1c);--spatial-glow:0 4px 14px #c68a0040;
-  --spatial-glass:linear-gradient(150deg,#fffefbe8,#e8ecf5d4 75%,#fff0d9bc);
+  --spatial-glass:linear-gradient(145deg,#fff,#e7ebf4);
   --spatial-rim:inset 0 1px 0 #fff,inset 1px 0 0 #fff9;
-  --spatial-scene:radial-gradient(ellipse at 50% 75%,#ffe2aa38 0%,transparent 55%),radial-gradient(ellipse at 50% 35%,#fff 0%,#e8ebf2 65%,#dce0e8 100%);
+  --spatial-scene:radial-gradient(ellipse at 18% 65%,rgba(255,224,173,.30),transparent 48%),radial-gradient(ellipse at 50% 40%,#fff 0%,#e8ebf3 65%,#d6dbe5 100%);
 }
 html.dark-theme :is(.storage25-shell,.legacy-storage-tools){
   --spatial-fg:#f8fafc;--spatial-muted:#b1bdd0;--spatial-border:#8494ae52;
   --spatial-surface:#101722;--spatial-control:#151d2b;--spatial-label:#101722;
   --spatial-shadow:0 10px 28px #0007;--spatial-accent:#ffca45;--spatial-accent-ink:#211500;
   --spatial-active:linear-gradient(180deg,#ffd45b,#eaa300);--spatial-glow:0 0 15px #f5b84057;
-  --spatial-glass:radial-gradient(ellipse at 0 0,#b5752940,transparent 46%),linear-gradient(155deg,#161e2ce8,#0c121efa 80%,#142337);
+  --spatial-glass:linear-gradient(145deg,#192435,#090e17);
   --spatial-rim:inset 0 1px 0 #fff2,inset 1px 0 0 #f5b84058;
-  --spatial-scene:radial-gradient(ellipse at 50% 45%,#2e4c7347 0%,transparent 65%),radial-gradient(ellipse at 15% 90%,#f5b8001a 0%,transparent 40%),linear-gradient(145deg,#101722 0%,#0b1019 60%,#080c13 100%);
+  --spatial-scene:radial-gradient(ellipse at 50% 45%,rgba(49,77,115,.38),transparent 65%),radial-gradient(ellipse at 18% 90%,rgba(245,184,0,.12),transparent 40%),linear-gradient(145deg,#121c2b,#080d16);
 }
 .storage25-shell{--gold:var(--spatial-accent);color:var(--spatial-fg);background:none;border:0;box-shadow:none;border-radius:24px}
 .storage25-shell .storage25-content{gap:14px;padding-inline:4px}
