@@ -59,7 +59,7 @@ export default function SpatialFacilityLogin({user,setUser,pass,setPass,show,set
           <div>
             <div className="csp-facility-logo"><img src={logo} width="118" height="44" alt="CSP Foods Supply"/></div>
             <div><span className="csp-facility-tag">CSP WAREHOUSE OPERATIONS</span></div>
-            <h1>Inventory<br/>Management<br/>System</h1>
+            <h1>Inventory<br/>{' '}Management<br/>{' '}System</h1>
           </div>
           <div className="csp-facility-brand-line"/>
         </section>

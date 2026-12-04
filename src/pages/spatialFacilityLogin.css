@@ -72,6 +72,40 @@ html .csp-facility-login>.csp-facility-workspace{
 .csp-facility-note{margin:24px 0 0;text-align:center;color:#475569;font-size:11px}
 .csp-facility-error,.csp-facility-help{margin:0;padding:8px 12px;border-radius:8px;background:#fef2f2;color:#991b1b}
 .csp-facility-help{background:#f1f5f9;color:#334155}
+@media(max-width:1023px){
+  .csp-facility-scene{object-fit:cover;object-position:center bottom}
+  .csp-facility-hud{gap:8px;padding-inline:16px}
+  .csp-facility-top{padding-top:16px}
+  .csp-facility-bottom{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .csp-facility-pill{gap:8px;padding-inline:12px}
+  .csp-facility-pill i{flex:none}
+  html .csp-facility-login>.csp-facility-workspace{width:min(100%,560px);margin:16px auto;padding-inline:16px}
+  .csp-facility-card{grid-template-columns:minmax(0,1fr);border-radius:24px}
+  .csp-facility-brand{min-height:0;padding:16px 24px}
+  .csp-facility-logo{padding:4px 12px;margin-bottom:8px}
+  .csp-facility-logo img{width:88px;height:auto}
+  .csp-facility-tag{margin-bottom:4px;padding:4px 8px}
+  .csp-facility-login .csp-facility-brand h1{font-size:20px;line-height:1.4;text-wrap:balance}
+  .csp-facility-brand h1 br{display:none}
+  .csp-facility-brand-line{display:none}
+  .csp-facility-form-panel{padding:24px;box-shadow:inset 0 1px #ffffffbf}
+  .csp-facility-form-heading{margin-bottom:16px}
+  .csp-facility-login .csp-facility-form-heading h2{font-size:24px;line-height:1.33}
+  .csp-facility-login .csp-facility-field input{min-width:0;font-size:16px;padding-left:40px}
+  .csp-facility-field button{right:1px;width:44px;height:44px}
+  .csp-facility-options,.csp-facility-password-label{flex-wrap:wrap}
+  .csp-facility-options button{min-height:44px;padding-inline:0}
+  .csp-facility-note{margin-top:16px}
+  .csp-facility-card,.csp-facility-scene{transform:none!important}
+}
+@media(max-width:480px){
+  .csp-facility-top .csp-facility-pill>span{display:none}
+  .csp-facility-version{display:none}
+  .csp-facility-form-panel{padding:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .login-after-intro.is-waiting>.csp-facility-login{visibility:hidden}
+}
 @media(prefers-reduced-motion:reduce){
   .csp-facility-scene,.csp-facility-card{transform:none!important;transition:none}
   .csp-facility-submit::after{display:none}
