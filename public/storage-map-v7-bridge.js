@@ -1,6 +1,15 @@
 // Presentation-only bridge. The embedded renderer doesn't read or write inventory.
 (()=>{
   const markers=document.getElementById('mapMarkers');
+  const sheet=document.createElement('link');
+  sheet.rel='stylesheet';sheet.href=new URL('storage-map-v7-spatial.css',location.href).href;
+  document.head.append(sheet);
+  const root=document.documentElement;
+  const tokenNames=['fg','muted','border','control','label','shadow','accent','accent-ink','active','glow'];
+  const presets=[...document.querySelectorAll('.controls [data-cam]')];
+  const markPreset=name=>presets.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.cam===name)));
+  presets.forEach(button=>button.addEventListener('click',()=>markPreset(button.dataset.cam)));
+  markPreset('iso');
   const anchors=[[-5.8,13.5,6.95],[.82,13.5,6.95],[5.8,13.5,6.95],[-5.8,5.5,6.95],[.82,5.5,6.95],[5.8,5.5,6.95]];
   const notify=message=>parent.postMessage({source:'csp-map-v7',...message},location.origin);
   window.cspProjectMarkers=(project,width,height)=>{
@@ -12,7 +21,15 @@
     }
   };
   window.addEventListener('message',event=>{
-    if(event.origin!==location.origin||event.source!==parent||event.data?.source!=='csp-map-parent'||!Array.isArray(event.data.markers))return;
+    if(event.origin!==location.origin||event.source!==parent||event.data?.source!=='csp-map-parent')return;
+    if(event.data.theme==='light'||event.data.theme==='dark'){
+      root.dataset.spatialTheme=event.data.theme;
+      for(const key of tokenNames){
+        const value=event.data.tokens?.[key];
+        if(typeof value==='string'&&value)root.style.setProperty(`--spatial-${key}`,value);
+      }
+    }
+    if(!Array.isArray(event.data.markers))return;
     markers.replaceChildren(...event.data.markers.slice(0,anchors.length).map((row,index)=>{
       const button=document.createElement('button');
       button.type='button';button.className='marker';button.dataset.index=index;button.textContent=String(row.name);

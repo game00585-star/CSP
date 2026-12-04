@@ -1,0 +1,18 @@
+/* The alpha-enabled V7 canvas composites onto the host viewport's studio background. */
+html:root,html body,html body main,html body #view{background:transparent}
+html[data-spatial-theme='light']{color-scheme:light}
+html[data-spatial-theme='dark']{color-scheme:dark}
+#view>.controls button,#mapMarkers button.marker{
+  color:var(--spatial-fg,#111318);background:var(--spatial-control,#f5f6fa);
+  border:1px solid var(--spatial-border,#abb4c4);box-shadow:var(--spatial-shadow,0 4px 14px #0f172a20);
+  border-radius:10px;font-weight:750;text-shadow:none;
+  transition:background-color 280ms cubic-bezier(.22,1,.36,1),color 280ms cubic-bezier(.22,1,.36,1),border-color 280ms cubic-bezier(.22,1,.36,1),box-shadow 280ms cubic-bezier(.22,1,.36,1);
+}
+#view>.controls button{min-height:32px;padding:5px 12px;font-size:12px}
+#mapMarkers button.marker{padding:5px 9px;background:var(--spatial-label,#f8fafc);letter-spacing:0}
+#view>.controls button[aria-pressed='true'],#mapMarkers button.marker[aria-pressed='true']{outline:0;color:var(--spatial-accent-ink,#201400);border-color:var(--spatial-accent,#e5a500);background:var(--spatial-active,#ffdfa0);box-shadow:var(--spatial-glow,0 4px 14px #bb820050)}
+#view>.controls button:hover,#mapMarkers button.marker:hover{border-color:var(--spatial-accent,#946000)}
+#view>.controls button:focus-visible,#mapMarkers button.marker:focus-visible{outline:2px solid var(--spatial-accent,#946000);outline-offset:2px}
+#view>.error{color:var(--spatial-fg,#111318);background:var(--spatial-control,#f5f6fa)}
+@media(max-width:420px){#view>.controls button{padding:5px 8px;font-size:11px;min-height:36px}}
+@media(prefers-reduced-motion:reduce){#view>.controls button,#mapMarkers button.marker{transition:none}}
