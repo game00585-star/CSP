@@ -1,0 +1,41 @@
+.legacy-storage-tools-body .agrarian-board {
+  --ink:#321c0d; --paper:#fff4df; --border:#d4ad70;
+  --cream:linear-gradient(145deg,#fff2db,#fae8c9);
+  --wood:linear-gradient(#4c230982,#2c1007a0),url('../assets/agrarian-woodgrain.webp') center/cover;
+  container-type:inline-size; min-width:0; padding:clamp(10px,2.4vw,36px); border-radius:24px;
+  color:var(--ink); background:#ead0a4 url('../assets/agrarian-landscape.webp') center top/cover no-repeat;
+  font-family:Sarabun,'Noto Sans Thai',Tahoma,sans-serif; font-variant-numeric:tabular-nums;
+}
+.agrarian-board :is(h2,h3,p){margin:0;color:inherit}
+.agrarian-board :is(button,input):focus-visible{outline:3px solid #996000;outline-offset:2px}
+.agrarian-board .agrarian-mast,.agrarian-board .agrarian-overview{background:#fff2dbe8}
+.agrarian-board .agrarian-mast{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 16px;border-radius:16px 16px 0 0;font-family:Georgia,serif}
+.agrarian-mast svg{width:36px;height:36px;color:#64370e}.agrarian-mast strong{font-size:clamp(26px,4cqi,54px);line-height:1}.agrarian-mast span{border-inline-start:1px solid;padding-inline-start:8px;font-weight:700}
+.agrarian-board .agrarian-overview{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.6fr);align-items:center;gap:12px;padding:12px;border-radius:0 16px 0 0}
+.agrarian-overview h2{display:flex;align-items:center;gap:8px;font-size:clamp(24px,3.4cqi,52px);font-weight:800;line-height:1.15;text-wrap:balance}
+.agrarian-overview h2 svg{color:#b77507;width:1.2em;height:1.2em;flex:none}
+.agrarian-period{display:flex;gap:6px;align-items:center;flex-wrap:wrap;align-content:center;padding:8px 10px;border:1px solid #92521b;border-radius:10px;background:var(--wood);color:#fff7e9;white-space:nowrap}
+.agrarian-period svg{width:16px;height:16px}
+.agrarian-board .agrarian-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.agrarian-board .agrarian-kpi{padding:8px;border:1px solid #e2bc80;border-radius:16px;background:linear-gradient(130deg,#fff8e7,#ffe5ba);color:#30200e;box-shadow:0 4px 8px #9c5c223d,inset 0 1px 3px #fffdf2;min-width:0;font-weight:700;cursor:pointer}
+.agrarian-kpi span{display:flex;align-items:center;gap:4px;text-align:start;font-size:clamp(11px,1.3cqi,19px)}.agrarian-kpi svg{width:1em;height:1em;color:#9b5a09;flex:none}.agrarian-kpi-active svg{color:#08783b}.agrarian-kpi-over svg{color:#c7180d}
+.agrarian-kpi strong{font-size:clamp(21px,2.9cqi,44px);line-height:1.15}.agrarian-kpi small{display:inline-block;padding:2px 4px;border-radius:5px;background:#08783b;color:white}.agrarian-kpi-over small{background:#b51d13}
+.agrarian-board .agrarian-filters{display:flex;flex-wrap:wrap;gap:5px;padding:6px;background:#fff2dbe8;border-bottom:6px solid #b77b39;margin-bottom:8px}
+.agrarian-board .agrarian-filters button{flex:1 1 auto;min-height:40px;padding:6px 10px;display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid #edca92;border-radius:12px 12px 0 0;background:linear-gradient(#ffefd5,#ffdfaa);color:var(--ink);font-weight:700;cursor:pointer}
+.agrarian-board .agrarian-filters button[aria-pressed=true]{background:var(--wood);border-color:#92521b;color:#fff8e9}.agrarian-filters svg{width:17px;height:17px;flex:none}
+.agrarian-board .agrarian-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:1px solid #e9c18a;border-radius:22px;padding:10px;background:linear-gradient(135deg,#fff3d8,#f8dfb1 54%,#fff0d0);box-shadow:inset 0 0 8px #fffaf0,0 5px 12px #a7652945}
+.agrarian-board .agrarian-zone{min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:18px;background:linear-gradient(#ffebbf,#ffebce);box-shadow:0 3px 5px #a3692b65}
+.agrarian-board .agrarian-zone>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding:12px;color:#fffdf3;background:linear-gradient(155deg,#fff2,transparent 45%,#0003),var(--zone-color);text-shadow:0 1px 2px #0005;min-height:60px}
+.agrarian-zone h3{display:flex;align-items:center;gap:8px;font:700 clamp(19px,2.5cqi,38px)/1.15 Georgia,'Noto Sans Thai',serif}.agrarian-zone h3 svg{width:1.05em;height:1.05em;stroke-width:1.4}.agrarian-zone header>span{font-size:12px}
+.agrarian-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px}.agrarian-slots p{grid-column:1/-1;padding:10px}
+.agrarian-board .agrarian-slot{display:grid;justify-items:center;align-content:center;gap:3px;width:100%;min-width:0;min-height:78px;padding:6px 4px;overflow-wrap:anywhere;border:1px solid #c39555;border-radius:12px;background:var(--cream);color:#261b11;box-shadow:inset 0 2px 3px #fffdf3,0 2px 4px #9061235c;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.agrarian-slot-name{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;font-size:clamp(10px,1.2cqi,17px);font-weight:800}.agrarian-slot-name i{width:8px;height:8px;flex:none;border-radius:50%;background:#a99c89}.agrarian-slot-name svg{width:13px;height:13px;color:#b51d13;flex:none}.agrarian-slot strong{font-size:clamp(15px,1.7cqi,25px);line-height:1.1}.agrarian-slot small{font-size:10px;line-height:1.1}.agrarian-slot.active strong{color:#075322}.agrarian-slot.over strong{color:#b51d13}.agrarian-slot.full strong{color:#8f4700}
+.agrarian-slot progress{appearance:none;display:block;width:95%;height:8px;border:0;border-radius:20px;overflow:hidden;background:#cfc4b2;color:#078739}.agrarian-slot progress::-webkit-progress-bar{background:linear-gradient(#c9c0b2,#a59b8e)}.agrarian-slot progress::-webkit-progress-value{background:var(--fill,#078739);border-radius:20px}.agrarian-slot progress::-moz-progress-bar{background:var(--fill,#078739)}.agrarian-slot.over{--fill:#d92317}.agrarian-slot.full{--fill:#ce7100}.agrarian-slot.drag-over{outline:2px dashed #a05a06;outline-offset:-3px}
+.agrarian-board .agrarian-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:8px;background:var(--paper);border-radius:10px}.agrarian-tools label{display:inline-flex;align-items:center;gap:5px}.agrarian-tools label svg{width:16px;height:16px}.agrarian-board .agrarian-tools input{min-width:0;max-width:100%;padding:8px;background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:8px}
+[data-theme='dark'] .agrarian-board{--ink:#fff0d0;--paper:#322116;--border:#8e6541;--cream:linear-gradient(145deg,#453024,#302018);background-image:linear-gradient(#1a0f08a0,#1a0f08d9),url('../assets/agrarian-landscape.webp')}
+[data-theme='dark'] .agrarian-board :is(.agrarian-mast,.agrarian-overview,.agrarian-filters,.agrarian-grid,.agrarian-zone,.agrarian-kpi,.agrarian-filters button:not([aria-pressed=true])){background:var(--paper);color:var(--ink)}
+[data-theme='dark'] .agrarian-board .agrarian-slot{color:var(--ink)}[data-theme='dark'] .agrarian-slot.active strong{color:#85efa7}[data-theme='dark'] .agrarian-slot.full strong{color:#ffd18b}[data-theme='dark'] .agrarian-slot.over strong{color:#ff9b8d}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.agrarian-board .agrarian-slot:hover{transform:translateY(-2px)}}
+@container (max-width:1000px){.agrarian-board .agrarian-overview{grid-template-columns:minmax(0,1fr) auto}.agrarian-board .agrarian-kpis{grid-column:1/-1}}
+@container (max-width:860px){.agrarian-board .agrarian-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:570px){.agrarian-board .agrarian-grid{grid-template-columns:minmax(0,1fr);padding:6px}.agrarian-board .agrarian-overview{grid-template-columns:minmax(0,1fr);gap:8px}.agrarian-period{justify-self:start}.agrarian-board .agrarian-filters button{font-size:12px}}
