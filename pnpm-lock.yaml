@@ -10,13 +10,13 @@ importers:
     dependencies:
       '@react-three/fiber':
         specifier: ^8.18.0
-        version: 8.18.0(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0)
+        version: 8.18.0(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.186.0)
       '@shadergradient/react':
         specifier: ^2.4.20
         version: 2.4.20(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       camera-controls:
         specifier: ^3.1.2
-        version: 3.1.2(three@0.187.0)
+        version: 3.1.2(three@0.186.0)
       firebase:
         specifier: ^13.0.0
         version: 13.2.0(@types/react@19.3.0)(react-router-dom@6.30.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)
@@ -39,11 +39,11 @@ importers:
         specifier: ^2.15.0
         version: 2.15.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       three:
-        specifier: ^0.187.0
-        version: 0.187.0
+        specifier: 0.186.0
+        version: 0.186.0
       three-stdlib:
         specifier: ^2.36.1
-        version: 2.36.1(three@0.187.0)
+        version: 2.36.1(three@0.186.0)
       xlsx:
         specifier: ^0.18.5
         version: 0.18.5
@@ -52,8 +52,8 @@ importers:
         specifier: ^9.17.0
         version: 9.39.5
       '@types/three':
-        specifier: ^0.187.0
-        version: 0.187.0
+        specifier: 0.186.0
+        version: 0.186.0
       '@vitejs/plugin-react':
         specifier: ^4.3.4
         version: 4.7.0(supports-color@7.2.0)(vite@5.4.21(@types/node@22.20.4)(lightningcss@1.32.0))
@@ -2112,8 +2112,8 @@ packages:
     peerDependencies:
       three: '>=0.128.0'
 
-  three@0.187.0:
-    resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
+  three@0.186.0:
+    resolution: {integrity: sha512-cr/fIM2ddMSVbYVgkfD4jLJv7Fh/8ZTjvo+7gQeSVGUZHxpx9FDwoL5iC7hUz/LiRA8wMbqfnb90xKfm1/HHkQ==}
 
   tiny-invariant@1.3.3:
     resolution: {integrity: sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==}
@@ -3087,7 +3087,7 @@ snapshots:
 
   '@protobufjs/utf8@1.1.2': {}
 
-  '@react-three/fiber@8.18.0(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0)':
+  '@react-three/fiber@8.18.0(@types/react@19.3.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.186.0)':
     dependencies:
       '@babel/runtime': 7.29.7
       '@types/react-reconciler': 0.26.7
@@ -3100,7 +3100,7 @@ snapshots:
       react-use-measure: 2.1.7(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       scheduler: 0.21.0
       suspend-react: 0.1.3(react@18.3.1)
-      three: 0.187.0
+      three: 0.186.0
       zustand: 3.7.2(react@18.3.1)
     optionalDependencies:
       react-dom: 18.3.1(react@18.3.1)
@@ -3362,9 +3362,9 @@ snapshots:
 
   camelcase-css@2.0.1: {}
 
-  camera-controls@3.1.2(three@0.187.0):
+  camera-controls@3.1.2(three@0.186.0):
     dependencies:
-      three: 0.187.0
+      three: 0.186.0
 
   caniuse-lite@1.0.30001806: {}
 
@@ -4307,7 +4307,7 @@ snapshots:
     dependencies:
       any-promise: 1.3.0
 
-  three-stdlib@2.36.1(three@0.187.0):
+  three-stdlib@2.36.1(three@0.186.0):
     dependencies:
       '@types/draco3d': 1.4.10
       '@types/offscreencanvas': 2019.7.3
@@ -4315,9 +4315,9 @@ snapshots:
       draco3d: 1.5.9
       fflate: 0.6.11
       potpack: 1.0.2
-      three: 0.187.0
+      three: 0.186.0
 
-  three@0.187.0: {}
+  three@0.186.0: {}
 
   tiny-invariant@1.3.3: {}
 
